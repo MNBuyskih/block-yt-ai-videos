@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Block AI Videos</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#ddd, #3a3a3a); --muted: light-dark(#606060, #aaa); }
+  body { width: 300px; margin: 0; padding: 14px; font: 14px/1.4 system-ui, sans-serif; background: light-dark(#fff, #1b1b1b); color: light-dark(#111, #eee); }
+  label.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; }
+  label.main { font-size: 16px; font-weight: 600; padding-top: 0; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: #d32f2f; flex: none; }
+  #count { color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  textarea { box-sizing: border-box; width: 100%; height: 76px; margin-top: 4px; font: 13px/1.4 ui-monospace, monospace; resize: vertical; }
+  select, button { font: inherit; }
+  button { width: 100%; margin-top: 8px; padding: 6px; }
+  .channels { display: block; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 10px; }
+</style>
+</head>
+<body>
+  <label class="row main">Block AI videos <input type="checkbox" id="enabled"></label>
+  <div id="count">Open a YouTube tab</div>
+  <label class="row">Blocked videos
+    <select id="mode"><option value="hide">hide</option><option value="dim">dim</option></select>
+  </label>
+  <label class="row">Check titles and hashtags <input type="checkbox" id="byTitle"></label>
+  <label class="row">Skip in the Shorts feed <input type="checkbox" id="shorts"></label>
+  <label class="row">Block in search too <input type="checkbox" id="search"></label>
+  <label class="channels" for="channels">Blocked channels (one per line)</label>
+  <textarea id="channels" spellcheck="false" placeholder="@channel"></textarea>
+  <button id="add" hidden></button>
+  <script src="detect.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

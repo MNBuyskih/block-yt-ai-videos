@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Block AI Videos for YouTube",
+  "short_name": "Block AI Videos",
+  "version": "1.2.2",
+  "description": "Blocks AI-generated videos and Shorts in YouTube recommendations.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Block AI Videos" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["detect.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

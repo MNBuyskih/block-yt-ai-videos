@@ -1,0 +1,12 @@
+[data-noai="hide"] { display: none !important; }
+
+[data-noai="dim"]:not(a) { position: relative !important; }
+[data-noai="dim"] > * { opacity: .12 !important; filter: grayscale(1) !important; transition: opacity .15s; }
+[data-noai="dim"]::after {
+  content: "Made with AI";
+  position: absolute; top: 12px; left: 12px; z-index: 5;
+  padding: 4px 10px; border-radius: 8px;
+  background: #0f0f0f; color: #fff; font: 500 13px/18px Roboto, Arial, sans-serif;
+  pointer-events: none;
+}
+[data-noai="dim"]:hover > * { opacity: 1 !important; filter: none !important; }
